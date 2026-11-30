@@ -1,8 +1,8 @@
 #!/bin/sh
 # This is a generated file; do not edit or check into version control.
 export "FLUTTER_ROOT=C:\Users\Abe\OneDrive\Desktop\dagoc_mobprogAY2627\flutter"
-export "FLUTTER_APPLICATION_PATH=C:\Users\Abe\OneDrive\Desktop\dagoc_mobprog\dagoc_mobprog"
-export "FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=C:\Users\Abe\OneDrive\Desktop\dagoc_mobprog\dagoc_mobprog\macos\Flutter\ephemeral\Packages\.packages\FlutterFramework"
+export "FLUTTER_APPLICATION_PATH=C:\projects\dagoc_mobprog\dagoc_mobprog"
+export "FLUTTER_FRAMEWORK_SWIFT_PACKAGE_PATH=C:\projects\dagoc_mobprog\dagoc_mobprog\macos\Flutter\ephemeral\Packages\.packages\FlutterFramework"
 export "COCOAPODS_PARALLEL_CODE_SIGN=true"
 export "FLUTTER_BUILD_DIR=build"
 export "FLUTTER_BUILD_NAME=0.1.0"
