@@ -4,6 +4,7 @@ import '../constants.dart';
 import '../widgets/custom_text.dart';
 import 'newsfeed_screen.dart';
 import 'notification_screen.dart';
+import 'profile_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -16,7 +17,7 @@ class _HomeScreenState extends State<HomeScreen> {
   int _selectedIndex = 0;
   final PageController _pageController = PageController();
 
-  final List<String> _titles = [APP_NAME, 'Notifications', 'Profile'];
+  final List<String> _titles = [APP_NAME, 'Notifications', 'Sophia Abegail Dagoc'];
 
   @override
   void dispose() {
@@ -54,16 +55,10 @@ class _HomeScreenState extends State<HomeScreen> {
             _selectedIndex = page;
           });
         },
-        children: <Widget>[
-          const NewsFeedScreen(),
-          const NotificationScreen(),
-          Center(
-            child: CustomText(
-              text: 'Profile',
-              fontSize: 16.sp,
-              color: Colors.black,
-            ),
-          ),
+        children: const <Widget>[
+          NewsFeedScreen(),
+          NotificationScreen(),
+          ProfileScreen(),
         ],
       ),
       bottomNavigationBar: BottomNavigationBar(

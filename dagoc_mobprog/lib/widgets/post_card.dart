@@ -3,7 +3,7 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import '../constants.dart';
 import 'custom_text.dart';
 
-class NewsFeedCard extends StatefulWidget {
+class PostCard extends StatefulWidget {
   final String userName;
   final String postContent;
   final String date;
@@ -13,7 +13,7 @@ class NewsFeedCard extends StatefulWidget {
   final String? imagePath;
   final String? avatarPath;
 
-  const NewsFeedCard({
+  const PostCard({
     super.key,
     required this.userName,
     required this.postContent,
@@ -26,10 +26,10 @@ class NewsFeedCard extends StatefulWidget {
   });
 
   @override
-  State<NewsFeedCard> createState() => _NewsFeedCardState();
+  State<PostCard> createState() => _PostCardState();
 }
 
-class _NewsFeedCardState extends State<NewsFeedCard> {
+class _PostCardState extends State<PostCard> {
   late int _heartsCount;
   bool _isLiked = false;
 
@@ -123,7 +123,7 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
               mainAxisAlignment: MainAxisAlignment.spaceBetween,
               children: [
                 CustomText(
-                  text: '$_heartsCount ${_heartsCount == 1 ? 'Heart' : 'Hearts'}',
+                  text: '$_heartsCount${_heartsCount == 1 ? 'Heart' : 'Hearts'}',
                   fontSize: 12.sp,
                   color: Colors.grey[700]!,
                   fontWeight: FontWeight.normal,
@@ -203,6 +203,11 @@ class _NewsFeedCardState extends State<NewsFeedCard> {
   }
 }
 
+bool _isNetworkSource(String path) {
+  final lower = path.trim().toLowerCase();
+  return lower.startsWith('http://') || lower.startsWith('https://');
+}
+
 class UserAvatarWidget extends StatelessWidget {
   final String? avatarPath;
   final double radius;
@@ -215,18 +220,22 @@ class UserAvatarWidget extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
+    final trimmed = avatarPath?.trim() ?? '';
+    final hasPath = trimmed.isNotEmpty;
+
+    ImageProvider? imageProvider;
+    if (hasPath) {
+      imageProvider = _isNetworkSource(trimmed)
+          ? NetworkImage(trimmed)
+          : AssetImage(trimmed);
+    }
+
     return CircleAvatar(
       radius: radius,
       backgroundColor: Colors.grey[300],
-      backgroundImage:
-          (avatarPath != null && avatarPath!.isNotEmpty)
-              ? AssetImage(avatarPath!)
-              : null,
-      onBackgroundImageError:
-          (avatarPath != null && avatarPath!.isNotEmpty)
-              ? (_, _) {}
-              : null,
-      child: (avatarPath == null || avatarPath!.isEmpty)
+      backgroundImage: imageProvider,
+      onBackgroundImageError: hasPath ? (_, _) {} : null,
+      child: !hasPath
           ? Icon(Icons.person, color: Colors.grey[700], size: radius)
           : null,
     );
@@ -241,41 +250,56 @@ class PostImageWidget extends StatelessWidget {
     this.imagePath,
   });
 
+  Widget _buildFallback(String label) {
+    return Container(
+      width: double.infinity,
+      height: 200.h,
+      color: Colors.grey[200],
+      alignment: Alignment.center,
+      child: Column(
+        mainAxisAlignment: MainAxisAlignment.center,
+        children: [
+          Icon(Icons.image_not_supported, size: 36.sp, color: Colors.grey),
+          SizedBox(height: 6.h),
+          CustomText(
+            text: label,
+            fontSize: 11.sp,
+            color: Colors.grey[700]!,
+            fontWeight: FontWeight.normal,
+          ),
+        ],
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
-    final resolvedPath = (imagePath != null && imagePath!.isNotEmpty)
-        ? imagePath!
-        : 'assets/images/owl.jpg';
+    final trimmed = imagePath?.trim() ?? '';
+    if (trimmed.isEmpty) {
+      return _buildFallback('No image provided (fallback)');
+    }
+
+    final isNetwork = _isNetworkSource(trimmed);
 
     return ClipRRect(
       borderRadius: BorderRadius.circular(8.r),
-      child: Image.asset(
-        resolvedPath,
-        width: double.infinity,
-        height: 200.h,
-        fit: BoxFit.cover,
-        errorBuilder: (context, error, stackTrace) {
-          return Container(
-            width: double.infinity,
-            height: 200.h,
-            color: Colors.grey[200],
-            alignment: Alignment.center,
-            child: Column(
-              mainAxisAlignment: MainAxisAlignment.center,
-              children: [
-                Icon(Icons.image_not_supported, size: 36.sp, color: Colors.grey),
-                SizedBox(height: 6.h),
-                CustomText(
-                  text: 'Image placeholder ($resolvedPath)',
-                  fontSize: 11.sp,
-                  color: Colors.grey[700]!,
-                  fontWeight: FontWeight.normal,
-                ),
-              ],
+      child: isNetwork
+          ? Image.network(
+              trimmed,
+              width: double.infinity,
+              height: 200.h,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) =>
+                  _buildFallback('Network image unavailable'),
+            )
+          : Image.asset(
+              trimmed,
+              width: double.infinity,
+              height: 200.h,
+              fit: BoxFit.cover,
+              errorBuilder: (_, _, _) =>
+                  _buildFallback('Asset image not found ($trimmed)'),
             ),
-          );
-        },
-      ),
     );
   }
 }

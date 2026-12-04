@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../widgets/newsfeed_card.dart';
+import '../widgets/post_card.dart';
 
 class NewsFeedScreen extends StatelessWidget {
   const NewsFeedScreen({super.key});
@@ -7,8 +7,8 @@ class NewsFeedScreen extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListView(
-      children: [
-        NewsFeedCard(
+      children: const [
+        PostCard(
           userName: 'Sophia Abegail Dagoc',
           postContent: 'Hi, zirs and maems!',
           numOfHearts: 150,
@@ -17,7 +17,7 @@ class NewsFeedScreen extends StatelessWidget {
           hasImage: false,
           avatarPath: 'assets/images/my_avatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Sophia Abegail Dagoc',
           postContent: 'Kain po tayo, Team Ryzza!',
           numOfHearts: 320,
@@ -27,7 +27,7 @@ class NewsFeedScreen extends StatelessWidget {
           imagePath: 'assets/images/my_post.png',
           avatarPath: 'assets/images/my_avatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Hallee Dumlan',
           postContent: 'Nanay dutyyy!',
           numOfHearts: 214,
@@ -37,7 +37,7 @@ class NewsFeedScreen extends StatelessWidget {
           imagePath: 'assets/images/hali.png',
           avatarPath: 'assets/images/haliavatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Karl De Leon',
           postContent: 'Sino may vacant mamaya? Pakotongg xD',
           numOfHearts: 98,
@@ -47,7 +47,7 @@ class NewsFeedScreen extends StatelessWidget {
           imagePath: 'assets/images/karl.png',
           avatarPath: 'assets/images/karlavatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Ashton Maitim',
           postContent: 'THANKS SA FREE TUSERANG! <3',
           numOfHearts: 275,
@@ -57,7 +57,7 @@ class NewsFeedScreen extends StatelessWidget {
           imagePath: 'assets/images/ashton.png',
           avatarPath: 'assets/images/ashtonavatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Jade Bino',
           postContent: 'Sarap ko!',
           numOfHearts: 183,
@@ -67,7 +67,7 @@ class NewsFeedScreen extends StatelessWidget {
           imagePath: 'assets/images/jade.png',
           avatarPath: 'assets/images/jadeavatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Himaware',
           postContent: 'Ready na for Tech fiesta!',
           numOfHearts: 129,
@@ -77,32 +77,33 @@ class NewsFeedScreen extends StatelessWidget {
           imagePath: 'assets/images/himaware.png',
           avatarPath: 'assets/images/himawareavatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Janiesha Conise',
           postContent: 'Report ayaw?',
           numOfHearts: 410,
           numOfComments: 52,
           date: 'December 1',
           hasImage: false,
+          avatarPath: '',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Av Rae',
           postContent: 'vacaaaant grrr',
           numOfHearts: 356,
           numOfComments: 49,
           date: 'March 25',
           hasImage: true,
-          imagePath: 'assets/images/avrae.png',
+          imagePath: 'https://picsum.photos/id/1025/600/400',
           avatarPath: 'assets/images/avraeavatar.png',
         ),
-        NewsFeedCard(
+        PostCard(
           userName: 'Jerrymie Liwag',
-          postContent: 'ang pogi ko, shesh.',
+          postContent: 'Testing empty image fallback in PostCard.',
           numOfHearts: 204,
           numOfComments: 19,
           date: 'April 26',
           hasImage: true,
-          imagePath: 'assets/images/jm.png',
+          imagePath: '',
           avatarPath: 'assets/images/jmavatar.png',
         ),
       ],
