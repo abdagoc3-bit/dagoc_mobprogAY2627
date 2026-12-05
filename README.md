@@ -17,3 +17,7 @@ In 'newsfeed_card.dart', I made the post image dynamic through the use of 'hasIm
 Laboratory 2: Discussion
 
 The biggest challenge I ran into while working on this Laboratory 2 enhancement was getting many errors when I tried to run the app on an emulator. I ran "flutter analyze" to figure out what went wrong, and it turned out that the issue was just because my project folder was saved inside OneDrive. So to fix it, I was required to pause OneDrive syncing before opening the project in VS Code. After that, I ran "flutter analyze" again to make sure everything was good and would work well, and then used "flutter clean" and "flutter pub get" to reset things before finally running the app with "flutter run." Since doing that whole routine every single time would be a hassle, I ended up just moving the project folder straight to C:\projects. Now I can just open it in VS Code, boot up the emulator, and run it without any issues.
+
+Laboratory 3: Discussion
+
+In this laboratory, I made changes to the project by following the provided instruction, where I needed to create new widgets, and change some file names. And these changes created syntax and type issues, so I had to check every file for corrections. I also encountered challenges in handling multiple image sources and fallbacks, especially when I tried to modify some network URLs that displayed an error. 
